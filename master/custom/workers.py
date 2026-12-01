@@ -400,13 +400,13 @@ def get_workers(settings):
             downtime=itamaro_downtime,
         ),
         cpw(
-            name="itamaro-macos-intel-aws",
+            name="meta-macos-intel-aws",
             tags=['macOS', 'unix', 'amd64', 'x86-64'],
             branches=BRANCHES.only_since(3, 14),
             parallel_tests=10,
         ),
         cpw(
-            name="itamaro-macos-arm64-aws",
+            name="meta-macos-arm64-aws",
             tags=['macOS', 'unix', 'arm', 'arm64'],
             branches=BRANCHES.only_since(3, 14),
             parallel_tests=10,
