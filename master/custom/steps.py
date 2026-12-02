@@ -38,9 +38,19 @@ class GitHub(_GitHub):
     def _dovccmd(self, command, *args, **kwargs):
         # XXX: Remove when buildbot merges https://github.com/buildbot/buildbot/pull/9352:
         # in a blobless clone, "git cat-file -e" lazily fetches a missing revision without negotiation,
-        # downloading the whole commit and tree history every build. Make it fail so the step fetches.
-        if self.supports_no_lazy_fetch and command[:2] == ['cat-file', '-e']:
-            command = ['--no-lazy-fetch', *command]
+        # downloading the whole commit and tree history. Block that so the step's fetch runs instead.
+        if command[:2] == ['cat-file', '-e']:
+            if self.supports_no_lazy_fetch:
+                command = ['--no-lazy-fetch', *command]
+            else:
+                # Git before 2.45 has no --no-lazy-fetch, so disallow every
+                # transport instead, including ones allowed per protocol.
+                disallow = [
+                    arg
+                    for protocol in ('', 'file.', 'git.', 'http.', 'https.', 'ssh.')
+                    for arg in ('-c', f'protocol.{protocol}allow=never')
+                ]
+                command = [*disallow, *command]
         return super()._dovccmd(command, *args, **kwargs)
 
 
