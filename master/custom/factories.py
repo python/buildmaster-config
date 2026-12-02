@@ -1194,18 +1194,18 @@ class _Wasm32WasiPlatformBuild(UnixBuild):
         if self.kind == "release":
             test.extend(["--target", "archive"])
         testopts = self.create_test_opts(branch, worker)
-        testopts.append(f"--timeout={self.test_timeout}")
-        test_env = {
-            **self.test_environ,
-            "EXTRATESTOPTS": " ".join(testopts) + " ${BUILDBOT_TESTOPTS}",
-            "TESTPYTHONOPTS": self.interpreterFlags,
-        }
+        test.extend([
+            "--",
+            "EXTRATESTOPTS=" + " ".join(testopts) + " ${BUILDBOT_TESTOPTS}",
+            f"TESTPYTHONOPTS={self.interpreterFlags}",
+            f"TESTTIMEOUT={self.test_timeout}",
+        ])
         self.addStep(
             Test(
                 command=test,
                 timeout=step_timeout(self.test_timeout),
                 usePTY=test_with_PTY,
-                env=test_env,
+                env=self.test_environ,
             )
         )
         if not branch.is_pr and not has_option("-R", self.testFlags):
