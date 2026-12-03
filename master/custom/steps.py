@@ -37,6 +37,10 @@ class Test(BaseTest):
         # Py_FatalError() call
         r"Fatal Python error:",
 
+        # "Fatal glibc error: pthread_mutex_lock.c:94 (___pthread_mutex_lock): "
+        # "assertion failed: mutex->__data.__owner == 0"
+        r"Fatal glibc error:",
+
         # C assert() failed:
         # "Assertion failed: xxx, function xxx, file xxx, line xxx."
         r"Assertion failed: .*, function .*, file .*, line",
