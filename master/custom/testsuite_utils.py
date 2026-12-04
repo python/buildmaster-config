@@ -86,14 +86,23 @@ class Logs:
             yield test, subtest
 
     def test_summary(self):
-        result_start = self._logs.rfind("== Tests result")
-        # regrtest ends with "Result: ..." since gh-108793, "Tests result: ..." before.
-        result_end = list(
-            re.finditer(r"^(?:Tests r|R)esult: .*$", self._logs, re.MULTILINE)
-        )
-        if result_start < 0 or not result_end:
+        result_start = [
+            match.start() for match in re.finditer("== Tests result", self._logs)
+        ]
+        if not result_start:
             return ""
-        return self._logs[result_start:result_end[-1].end()]
+        result_start = result_start[-1]
+        result_end = [
+            match.start()
+            for match in re.finditer(
+                # "Result: ..." since gh-108793, "Tests result: ..." before.
+                r"^(?:Tests r|R)esult:", self._logs, re.MULTILINE
+            )
+        ]
+        if not result_end:
+            return ""
+        result_end = result_end[-1]
+        return self._logs[result_start:result_end]
 
     def format_failing_tests(self):
 
