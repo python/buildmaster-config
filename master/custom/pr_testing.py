@@ -43,9 +43,10 @@ def should_pr_be_tested(change):
 
 
 class CustomGitHubEventHandler(GitHubEventHandler):
-    def __init__(self, *args, builder_names, **kwargs):
+    def __init__(self, *args, builder_names_per_branch, workers, **kwargs):
         super().__init__(*args, **kwargs)
-        self.builder_names = builder_names
+        # branch name => list of builder names
+        self.builder_names_per_branch = builder_names_per_branch
 
     @defer.inlineCallbacks
     def _post_comment(self, comments_url, comment):
@@ -254,6 +255,17 @@ class CustomGitHubEventHandler(GitHubEventHandler):
         head_sha = pull_request["head"]["sha"]
 
         log.msg("Processing GitHub PR #{}".format(number), logLevel=logging.DEBUG)
+
+        basename = pull_request["base"]["ref"]
+        if basename not in builder_names_per_branch:
+            log.msg(f"GitHub PR #{number} has an unknown base name: {basename!r}",
+                    logLevel=logging.INFO)
+            yield self._post_comment(
+                payload["issue"]["comments_url"],
+                f"The pull request has an unknown base name: {basename!r}",
+            )
+            return ([], "git")
+        builder_names = builder_names_per_branch[basename]
 
         head_msg = yield self._get_commit_msg(repo_full_name, head_sha)
         if self._has_skip(head_msg):
