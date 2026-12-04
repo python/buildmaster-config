@@ -1,5 +1,7 @@
 import re
 
+from buildbot.process.results import FAILURE
+
 TESTS_STEP = "test"
 
 TRACEBACK_REGEX = re.compile(
@@ -84,19 +86,14 @@ class Logs:
             yield test, subtest
 
     def test_summary(self):
-        result_start = [
-            match.start() for match in re.finditer("== Tests result", self._logs)
-        ]
-        if not result_start:
+        result_start = self._logs.rfind("== Tests result")
+        # regrtest ends with "Result: ..." since gh-108793, "Tests result: ..." before.
+        result_end = list(
+            re.finditer(r"^(?:Tests r|R)esult: .*$", self._logs, re.MULTILINE)
+        )
+        if result_start < 0 or not result_end:
             return ""
-        result_start = result_start[-1]
-        result_end = [
-            match.start() for match in re.finditer("Tests result:", self._logs)
-        ]
-        if not result_end:
-            return ""
-        result_end = result_end[-1]
-        return self._logs[result_start:result_end]
+        return self._logs[result_start:result_end[-1].end()]
 
     def format_failing_tests(self):
 
@@ -123,6 +120,9 @@ class Logs:
 
 def construct_tracebacks_from_build_stderr(build):
     for step in build["steps"]:
+        # The test step's own output is parsed by Logs; its stderr is only make's error.
+        if step["results"] != FAILURE or step["name"] == TESTS_STEP:
+            continue
         try:
             test_log = step["logs"][0]["content"]["content"]
         except IndexError:
