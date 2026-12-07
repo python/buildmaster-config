@@ -79,10 +79,10 @@ class CPythonWorker:
         return []
 
 
-# Some of Itamar's workers are reprovisioned every Wednesday at 9am PT.
+# Some of the Meta AWS workers are reprovisioned every Wednesday at 9am PT.
 # Builds scheduled between 8am - 10am PT on Wednesdays will be delayed to
 # 10am PT.
-itamaro_downtime = no_builds_between(
+meta_downtime = no_builds_between(
     "8:00", "10:00",
     day_of_week=calendar.WEDNESDAY,
     tz=ZoneInfo("America/Los_Angeles"),
@@ -385,10 +385,10 @@ def get_workers(settings):
             branches=BRANCHES.only_since(3, 14),
             parallel_tests=10,
             parallel_builders=2,
-            downtime=itamaro_downtime,
+            downtime=meta_downtime,
         ),
         cpw(
-            name="itamaro-win64-srv-22-aws",
+            name="meta-win64-srv-22-aws",
             tags=['windows', 'win-srv-22', 'amd64', 'x86-64'],
             branches=BRANCHES.only_since(3, 14),
             parallel_tests=20,
@@ -397,7 +397,7 @@ def get_workers(settings):
             # Explicit limit parallel builders to 1 to avoid such issues
             # https://github.com/python/cpython/issues/148255#issuecomment-4534972557
             parallel_builders=1,
-            downtime=itamaro_downtime,
+            downtime=meta_downtime,
         ),
         cpw(
             name="meta-macos-intel-aws",
