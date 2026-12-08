@@ -200,8 +200,8 @@ BUILDER_DEFS.extend(generate_builderdefs({STABLE, TIER_1}, [
     ("AMD64 CentOS9 Refleaks", "cstratak-CentOS9-x86_64", UnixRefleakBuild),
     ("AMD64 CentOS9 LTO", "cstratak-CentOS9-x86_64", LTONonDebugUnixBuild),
     ("AMD64 CentOS9 LTO + PGO", "cstratak-CentOS9-x86_64", LTOPGONonDebugBuild),
-    ("AMD64 CentOS9 NoGIL", "itamaro-centos-aws", UnixNoGilBuild),
-    ("AMD64 CentOS9 NoGIL Refleaks", "itamaro-centos-aws", UnixNoGilRefleakBuild),
+    ("AMD64 CentOS9 NoGIL", "meta-centos-aws", UnixNoGilBuild),
+    ("AMD64 CentOS9 NoGIL Refleaks", "meta-centos-aws", UnixNoGilRefleakBuild),
 
     # Fedora Linux aarch64 GCC
     ("aarch64 Fedora Stable", "cstratak-fedora-stable-aarch64", FedoraStableBuild),

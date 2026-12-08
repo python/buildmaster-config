@@ -380,7 +380,7 @@ def get_workers(settings):
             ),
         ),
         cpw(
-            name="itamaro-centos-aws",
+            name="meta-centos-aws",
             tags=['linux', 'unix', 'rhel', 'amd64', 'x86-64'],
             branches=BRANCHES.only_since(3, 14),
             parallel_tests=10,
