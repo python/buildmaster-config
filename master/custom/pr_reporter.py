@@ -48,11 +48,15 @@ You can take a look at the buildbot page here:
 Summary of the results of the build (if available):
 
 {summary_text}
+{tracebacks}"""
 
+TRACEBACKS = """
 <details>
 <summary>Click to see traceback logs</summary>
 
-{tracebacks}
+```python-traceback
+{}
+```
 
 </details>
 """
@@ -223,7 +227,7 @@ buildid), logLevel=logging.INFO)
                 builder["builderid"], build["number"]
             ),
             sha=sha,
-            tracebacks="```python-traceback\n{}\n```".format("\n\n".join(tracebacks)),
+            tracebacks=TRACEBACKS.format("\n\n".join(tracebacks)) if tracebacks else "",
             summary_text=logs.test_summary(),
             failed_test_text=logs.format_failing_tests(),
         )
