@@ -200,8 +200,8 @@ BUILDER_DEFS.extend(generate_builderdefs({STABLE, TIER_1}, [
     ("AMD64 CentOS9 Refleaks", "cstratak-CentOS9-x86_64", UnixRefleakBuild),
     ("AMD64 CentOS9 LTO", "cstratak-CentOS9-x86_64", LTONonDebugUnixBuild),
     ("AMD64 CentOS9 LTO + PGO", "cstratak-CentOS9-x86_64", LTOPGONonDebugBuild),
-    ("AMD64 CentOS9 NoGIL", "itamaro-centos-aws", UnixNoGilBuild),
-    ("AMD64 CentOS9 NoGIL Refleaks", "itamaro-centos-aws", UnixNoGilRefleakBuild),
+    ("AMD64 CentOS9 NoGIL", "meta-centos-aws", UnixNoGilBuild),
+    ("AMD64 CentOS9 NoGIL Refleaks", "meta-centos-aws", UnixNoGilRefleakBuild),
 
     # Fedora Linux aarch64 GCC
     ("aarch64 Fedora Stable", "cstratak-fedora-stable-aarch64", FedoraStableBuild),
@@ -226,8 +226,8 @@ BUILDER_DEFS.extend(generate_builderdefs({STABLE, TIER_1}, [
 
     # macOS aarch64 clang
     ("ARM64 macOS", "pablogsal-macos-m1", MacOSArmWithBrewBuild),
-    ("ARM64 MacOS M1 NoGIL", "itamaro-macos-arm64-aws", MacOSArmWithBrewNoGilBuild),
-    ("ARM64 MacOS M1 Refleaks NoGIL", "itamaro-macos-arm64-aws", MacOSArmWithBrewNoGilRefleakBuild),
+    ("ARM64 MacOS M1 NoGIL", "meta-macos-arm64-aws", MacOSArmWithBrewNoGilBuild),
+    ("ARM64 MacOS M1 Refleaks NoGIL", "meta-macos-arm64-aws", MacOSArmWithBrewNoGilRefleakBuild),
 
     # Windows x86-64 MSVC
     ("AMD64 Windows10", "bolen-windows10", Windows64Build),
@@ -239,26 +239,26 @@ BUILDER_DEFS.extend(generate_builderdefs({STABLE, TIER_1}, [
         worker_name="ware-win11",
         branches=BRANCHES.only_until(3, 12),
     ),
-    ("AMD64 Windows Server 2022 NoGIL", "itamaro-win64-srv-22-aws", Windows64NoGilBuild),
+    ("AMD64 Windows Server 2022 NoGIL", "meta-win64-srv-22-aws", Windows64NoGilBuild),
     BuilderDef(
         "AMD64 Windows PGO Tailcall",
         Windows64PGOTailcallBuild,
         tags={STABLE, TIER_1},
-        worker_name="itamaro-win64-srv-22-aws",
+        worker_name="meta-win64-srv-22-aws",
         branches=BRANCHES.only_since(3, 15),
     ),
     BuilderDef(
         "AMD64 Windows PGO NoGIL",
         Windows64PGONoGilBuild,
         tags={STABLE, TIER_1},
-        worker_name="itamaro-win64-srv-22-aws",
+        worker_name="meta-win64-srv-22-aws",
         branches={MAIN_BRANCH, PR_BRANCH},
     ),
     BuilderDef(
         "AMD64 Windows PGO NoGIL Tailcall",
         Windows64PGONoGilTailcallBuild,
         tags={STABLE, TIER_1},
-        worker_name="itamaro-win64-srv-22-aws",
+        worker_name="meta-win64-srv-22-aws",
         branches=BRANCHES.only_since(3, 15),
     ),
 ]))
@@ -276,8 +276,8 @@ BUILDER_DEFS.extend(generate_builderdefs({STABLE, TIER_2}, [
 
     # macOS x86-64 clang
     ("x86-64 macOS", "billenstein-macos", UnixBuild),
-    ("x86-64 MacOS Intel NoGIL", "itamaro-macos-intel-aws", UnixNoGilBuild),
-    ("x86-64 MacOS Intel ASAN NoGIL", "itamaro-macos-intel-aws", MacOSIntelAsanNoGilBuild),
+    ("x86-64 MacOS Intel NoGIL", "meta-macos-intel-aws", UnixNoGilBuild),
+    ("x86-64 MacOS Intel ASAN NoGIL", "meta-macos-intel-aws", MacOSIntelAsanNoGilBuild),
 
     # WASI
     ("wasm32-wasip1", "bcannon-wasi", Wasm32WasiPreview1DebugBuild),
@@ -335,7 +335,6 @@ BUILDER_DEFS.extend(generate_builderdefs({STABLE, TIER_3}, [
     ("ARM Raspbian", "gps-raspbian", SlowNonDebugUnixBuild15BitDigits),
 
     # Linux armv8 (64-bit) GCC
-    ("ARM64 Raspbian", "stan-raspbian", SlowNonDebugUnixBuild),
     ("ARM64 Raspbian Debug", "savannah-raspbian", SlowDebugUnixBuild),
 
     # FreBSD x86-64 clang
@@ -509,6 +508,7 @@ BUILDER_DEFS.extend(generate_builderdefs({UNSTABLE, TIER_3}, [
 
     # RISC-V 64-bit GCC
     ("RISC-V 64-bit Debian", "onder-riscv64", SlowUnixInstalledBuild),
+    ("RISC-V 64-bit Bianbu Non-Debug", "stan-riscv64-bianbu", SlowNonDebugUnixBuild),
 ]))
 
 
